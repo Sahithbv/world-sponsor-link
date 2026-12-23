@@ -1,3 +1,4 @@
+import Link from "next/link";
 const opportunities = [
   {
     title: "Tech Innovation Summit",
@@ -484,7 +485,7 @@ export default function Home() {
             </div>
 
             <p className="mt-2 text-sm text-gray-500">
-              Where brands meet opportunities.
+              Where brands meet opportunities. <Link href="/about" className="ml-2 text-blue-400 hover:text-blue-300">Created by B V Sahith</Link>
             </p>
 
           </div>

@@ -9,6 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: "https://world-sponsor-link.vercel.app/about",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: "https://world-sponsor-link.vercel.app/opportunities",
       lastModified: new Date(),
       changeFrequency: "daily",
