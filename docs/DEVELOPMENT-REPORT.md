@@ -64,3 +64,7 @@ Database: NO MIGRATIONS APPLIED.
 - Verification: ESLint passed for the changed About/layout/sitemap files; production build passed when supplied temporary placeholder Supabase build variables. The placeholder values were process-local only and were not written to environment configuration.
 - The repository-wide lint command still reports pre-existing issues in unrelated files (including auth-page apostrophes, notification typing, and hook ordering); these were not introduced or changed by this attribution work.
 - Production was not deployed or modified. Google indexing and display of a knowledge panel/search result are not guaranteed; the changes provide crawlable attribution and structured data for Google to evaluate after deployment.
+
+- Production deployment completed: Vercel deployment `dpl_9ppCzZVenChn2Q2STrhDWAfKbzww` is READY and mapped to `world-sponsor-link.vercel.app`.
+- Production verification: homepage, `/about`, and `/sitemap.xml` all returned HTTP 200. Homepage and About page contain the founder attribution; homepage includes the Person structured data; About page has an index/follow robots directive and a canonical URL; sitemap lists `/about`.
+- Google Search Console indexing request remains pending: it requires an authenticated owner/full-user session in the site's Search Console property. The site-side Google verification meta tag is present, but account/property access was not independently confirmed. No claim is made that Google has indexed the page or will display a knowledge panel.
