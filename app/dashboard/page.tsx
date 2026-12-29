@@ -13,6 +13,7 @@ import {
 type Profile = {
   full_name: string;
   account_type: "brand" | "organization";
+  account_role: "member" | "founder";
 };
 
 export default function DashboardPage() {
@@ -43,7 +44,7 @@ export default function DashboardPage() {
 
       const { data, error } = await supabase
         .from("profiles")
-        .select("full_name, account_type")
+        .select("full_name, account_type, account_role")
         .eq("id", user.id)
         .maybeSingle();
 
@@ -59,8 +60,15 @@ export default function DashboardPage() {
         setProfile({
           full_name: metadataName,
           account_type: metadataAccountType,
+          account_role: user.email?.toLowerCase() === "sahithshanmukhabv@gmail.com" ? "founder" : "member",
         });
       }
+      const resolvedProfile = data ?? {
+        full_name: metadataName,
+        account_type: metadataAccountType,
+        account_role: user.email?.toLowerCase() === "sahithshanmukhabv@gmail.com" ? "founder" as const : "member" as const,
+      };
+      setCanSwitchAccount(user.email?.toLowerCase() === "sahithshanmukhabv@gmail.com" && resolvedProfile.account_role === "founder");
       setPreferences(loadDashboardPreferences(user.id));
       setLoading(false);
     }
