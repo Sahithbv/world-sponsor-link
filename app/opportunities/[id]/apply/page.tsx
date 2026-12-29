@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "../../../../lib/supabase";
 
@@ -16,7 +16,6 @@ type Opportunity = {
 
 export default function ApplyPage() {
   const params = useParams();
-  const router = useRouter();
 
   const [opportunity, setOpportunity] = useState<Opportunity | null>(null);
   const [message, setMessage] = useState("");

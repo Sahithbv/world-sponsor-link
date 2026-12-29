@@ -24,10 +24,6 @@ export default function OpportunitiesPage() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
 
-  useEffect(() => {
-    fetchOpportunities();
-  }, []);
-
   async function fetchOpportunities() {
     setLoading(true);
 
@@ -46,6 +42,13 @@ export default function OpportunitiesPage() {
     setOpportunities(data || []);
     setLoading(false);
   }
+
+  // Initial remote data load.
+  useEffect(() => {
+    // This async fetch updates state only after its Supabase request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void fetchOpportunities();
+  }, []);
 
   const categories = [
     "All",

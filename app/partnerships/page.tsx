@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
@@ -31,11 +31,7 @@ export default function PartnershipsPage() {
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState("");
 
-  useEffect(() => {
-    loadPartnerships();
-  }, []);
-
-  async function loadPartnerships() {
+  const loadPartnerships = useCallback(async () => {
     const {
       data: { user },
     } = await supabase.auth.getUser();
@@ -133,7 +129,14 @@ export default function PartnershipsPage() {
     }
 
     setLoading(false);
-  }
+  }, [router]);
+
+  // Initial remote data load.
+  useEffect(() => {
+    // This async loader updates state after awaiting Supabase requests.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadPartnerships();
+  }, [loadPartnerships]);
 
   async function updateApplication(
     applicationId: string,

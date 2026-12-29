@@ -34,7 +34,7 @@ export default function Home() {
       <nav className="border-b border-white/10 bg-black">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
-          <a href="/" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
 
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 font-bold text-white">
               W
@@ -50,48 +50,48 @@ export default function Home() {
               </div>
             </div>
 
-          </a>
+          </Link>
 
           <div className="hidden items-center gap-8 text-sm font-medium text-gray-300 md:flex">
 
-            <a
+            <Link
               href="#discover"
               className="transition hover:text-blue-400"
             >
               Discover
-            </a>
+            </Link>
 
-            <a
+            <Link
               href="#how-it-works"
               className="transition hover:text-blue-400"
             >
               How it works
-            </a>
+            </Link>
 
-            <a
+            <Link
               href="#about"
               className="transition hover:text-blue-400"
             >
               About
-            </a>
+            </Link>
 
           </div>
 
           <div className="flex items-center gap-3">
 
-            <a
+            <Link
               href="/login"
               className="hidden px-4 py-2 text-sm font-medium text-gray-300 transition hover:text-white sm:block"
             >
               Log in
-            </a>
+            </Link>
 
-            <a
+            <Link
               href="/signup"
               className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
             >
               Get started
-            </a>
+            </Link>
 
           </div>
 
@@ -144,19 +144,19 @@ export default function Home() {
 
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
 
-              <a
+              <Link
                 href="#discover"
                 className="rounded-full bg-blue-600 px-8 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500"
               >
                 Find opportunities →
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/signup"
                 className="rounded-full border border-white/20 px-8 py-4 font-semibold text-white transition hover:bg-white/5"
               >
                 Find sponsors
-              </a>
+              </Link>
 
             </div>
 
@@ -176,7 +176,7 @@ export default function Home() {
                   <div>
 
                     <p className="text-sm text-gray-500">
-                      Recommended for you
+                      Illustrative marketplace preview
                     </p>
 
                     <h3 className="mt-1 text-xl font-bold">
@@ -186,7 +186,7 @@ export default function Home() {
                   </div>
 
                   <div className="hidden rounded-full bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-400 sm:block">
-                    24 matches
+                    Example listings
                   </div>
 
                 </div>
@@ -208,7 +208,7 @@ export default function Home() {
                         </span>
 
                         <span className="text-xs text-blue-400">
-                          94% match
+                          Sample listing
                         </span>
 
                       </div>
@@ -235,9 +235,9 @@ export default function Home() {
                       </div>
 
 
-                      <button className="mt-5 w-full rounded-xl border border-white/10 py-2.5 text-sm font-semibold transition hover:border-blue-500/40 hover:bg-white/5">
-                        View opportunity
-                      </button>
+                      <Link href="/opportunities" className="mt-5 block w-full rounded-xl border border-white/10 py-2.5 text-center text-sm font-semibold transition hover:border-blue-500/40 hover:bg-white/5">
+                        Browse marketplace
+                      </Link>
 
                     </div>
 
@@ -262,13 +262,13 @@ export default function Home() {
 
         <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4">
 
-          <Stat number="∞" label="Opportunities" />
+          <Stat number="Global" label="From day one" />
 
-          <Stat number="∞" label="Brands" />
+          <Stat number="2" label="Account types" />
 
-          <Stat number="🌎" label="Global reach" />
+          <Stat number="Direct" label="Contact between both sides" />
 
-          <Stat number="🤝" label="Partnerships" />
+          <Stat number="0%" label="Platform commission" />
 
         </div>
 
@@ -334,12 +334,12 @@ export default function Home() {
 
               </div>
 
-              <a
+              <Link
                 href="/signup"
                 className="mt-10 inline-block rounded-full bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-500"
               >
                 Find sponsors →
-              </a>
+              </Link>
 
             </div>
 
@@ -371,12 +371,12 @@ export default function Home() {
 
               </div>
 
-              <a
+              <Link
                 href="#discover"
                 className="mt-10 inline-block rounded-full bg-white px-6 py-3 font-semibold text-black transition hover:bg-gray-200"
               >
                 Explore opportunities →
-              </a>
+              </Link>
 
             </div>
 
@@ -408,7 +408,7 @@ export default function Home() {
 
             <p className="mt-5 max-w-2xl text-gray-400">
               Explore sponsorship opportunities from organizations
-              around the world.
+              around the world. The cards below are illustrative examples; browse the marketplace for live listings.
             </p>
 
           </div>
@@ -454,16 +454,16 @@ export default function Home() {
             </h2>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-blue-100">
-              Whether you're looking for a sponsor or looking for
+              Whether you&apos;re looking for a sponsor or looking for
               your next opportunity, WSL brings both sides together.
             </p>
 
-            <a
+            <Link
               href="/signup"
               className="mt-10 inline-block rounded-full bg-white px-8 py-4 font-semibold text-blue-600 shadow-lg transition hover:bg-blue-50"
             >
               Get started →
-            </a>
+            </Link>
 
           </div>
 
@@ -546,7 +546,7 @@ function OpportunityCard({
         </span>
 
         <span className="text-xs font-medium text-gray-600">
-          New
+          Example
         </span>
 
       </div>
@@ -573,9 +573,9 @@ function OpportunityCard({
       </div>
 
 
-      <button className="mt-7 w-full rounded-xl bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-500">
+      <Link href="/opportunities" className="mt-7 block w-full rounded-xl bg-blue-600 py-3 text-center font-semibold text-white transition hover:bg-blue-500">
         View opportunity
-      </button>
+      </Link>
 
     </div>
   );

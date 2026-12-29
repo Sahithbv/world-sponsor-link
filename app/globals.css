@@ -24,3 +24,28 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* Account-specific appearance tokens. DashboardThemeSync sets these after auth loads. */
+html[data-wsl-theme="midnight"] {
+  color-scheme: dark;
+  --wsl-page-background: #070b14;
+  --wsl-page-foreground: #f8fafc;
+}
+
+html[data-wsl-theme="dark"] {
+  color-scheme: dark;
+  --wsl-page-background: #05070b;
+  --wsl-page-foreground: #f8fafc;
+}
+
+html[data-wsl-theme="light"] {
+  color-scheme: light;
+  --wsl-page-background: #f1f5f9;
+  --wsl-page-foreground: #0f172a;
+}
+
+body {
+  background: var(--wsl-page-background, var(--background));
+  color: var(--wsl-page-foreground, var(--foreground));
+}

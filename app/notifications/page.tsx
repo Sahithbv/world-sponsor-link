@@ -5,6 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
 
+type NotificationRow = {
+  id: string;
+  status: string;
+  created_at: string;
+  opportunities: { title: string }[] | null;
+};
+
 type Notification = {
   id: string;
   title: string;
@@ -49,10 +56,10 @@ export default function NotificationsPage() {
         return;
       }
 
-      const formatted = (data || []).map((item: any) => ({
+      const formatted = (data || []).map((item: NotificationRow) => ({
         id: item.id,
         title:
-          item.opportunities?.title ||
+          item.opportunities?.[0]?.title ||
           "Sponsorship Application",
         message:
           item.status === "pending"

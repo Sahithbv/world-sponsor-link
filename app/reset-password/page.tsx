@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
+import { isStrongPassword } from "../../lib/password-policy";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -38,8 +39,8 @@ export default function ResetPasswordPage() {
     setError("");
     setMessage("");
 
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters long.");
+    if (!isStrongPassword(password)) {
+      setError("Use at least 8 characters, including a lowercase letter, an uppercase letter, a number, and a special character.");
       return;
     }
 
@@ -216,9 +217,9 @@ export default function ResetPasswordPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your new password"
+                placeholder="Create a strong password"
                 required
-                minLength={6}
+                minLength={8}
                 style={{
                   width: "100%",
                   boxSizing: "border-box",
@@ -228,9 +229,10 @@ export default function ResetPasswordPage() {
                   background: "#000",
                   color: "white",
                   fontSize: "16px",
-                  marginBottom: "22px",
+                  marginBottom: "8px",
                 }}
               />
+              <p style={{ color: "#9ca3af", fontSize: "13px", lineHeight: "1.5", marginBottom: "22px" }}>At least 8 characters, with 1 lowercase letter, 1 uppercase letter, 1 number, and 1 special character.</p>
 
               {/* CONFIRM PASSWORD */}
               <label
@@ -249,7 +251,7 @@ export default function ResetPasswordPage() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Enter your new password again"
                 required
-                minLength={6}
+                minLength={8}
                 style={{
                   width: "100%",
                   boxSizing: "border-box",
