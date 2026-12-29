@@ -134,7 +134,7 @@ export default function DashboardPage() {
                 {!preferences.avatarDataUrl && firstName.charAt(0).toUpperCase()}
               </div>
               <div className="flex-1 min-w-0 sm:pb-1">
-                <p className="text-xs font-semibold uppercase tracking-[.22em]" style={{ color: preferences.accent }}>{isOrganization ? "Organization workspace" : "Brand workspace"}</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em]" style={{ color: preferences.accent }}>{isOrganization ? "Organization workspace" : "Company workspace"}</p>
                 <h1 className="text-3xl sm:text-4xl font-bold mt-1">Welcome, {firstName}.</h1>
                 <p className={"mt-2 " + muted}>{isOrganization ? "Build visibility for your opportunities and manage incoming sponsorship interest." : "Discover opportunities, build relationships and manage your sponsorship partnerships."}</p>
               </div>
@@ -143,13 +143,14 @@ export default function DashboardPage() {
               </Link>
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <span className={"rounded-full border px-3 py-1.5 text-xs " + (isLight ? "border-slate-200 bg-slate-50" : "border-white/10 bg-white/5") + " " + muted}>Account type: <strong className="ml-1 capitalize">{profile?.account_type || "Account"}</strong></span>
+              {canSwitchAccount && <span className="rounded-full border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-400">Founder account</span>}
+              <span className={"rounded-full border px-3 py-1.5 text-xs " + (isLight ? "border-slate-200 bg-slate-50" : "border-white/10 bg-white/5") + " " + muted}>Active workspace: <strong className="ml-1">{isOrganization ? "Organization" : "Company"}</strong></span>
               <span className={"rounded-full border px-3 py-1.5 text-xs " + (isLight ? "border-slate-200 bg-slate-50" : "border-white/10 bg-white/5") + " " + muted}>Your personal workspace</span>
             </div>
             {canSwitchAccount && (
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <button type="button" onClick={handleSwitchAccount} disabled={switchingAccount} className="rounded-xl border border-blue-500/40 px-4 py-2 text-sm font-semibold text-blue-400 hover:bg-blue-500/10 disabled:opacity-50">
-                  {switchingAccount ? "Switching…" : "Switch to " + (isOrganization ? "Brand" : "Organization") + " mode"}
+                  {switchingAccount ? "Switching…" : "Switch to " + (isOrganization ? "Company" : "Organization") + " mode"}
                 </button>
                 {accountSwitchMessage && <span role="status" className="text-sm text-slate-400">{accountSwitchMessage}</span>}
               </div>
@@ -174,7 +175,7 @@ export default function DashboardPage() {
               <>
                 <DashboardAction href="/opportunities" icon="⌕" title="Find opportunities" description="Discover events, creators, teams and organizations seeking sponsors." accent={preferences.accent} panel={panel} muted={muted} />
                 <DashboardAction href="/partnerships" icon="⇄" title="My partnerships" description="Track your sponsorship applications and partnership progress." accent={preferences.accent} panel={panel} muted={muted} />
-                <DashboardAction href="/profile" icon="◎" title="Brand profile" description="Keep your account details up to date and make your presence recognizable." accent={preferences.accent} panel={panel} muted={muted} />
+                <DashboardAction href="/profile" icon="◎" title="Company profile" description="Keep your company details up to date and make your presence recognizable." accent={preferences.accent} panel={panel} muted={muted} />
               </>
             )}
           </div>
